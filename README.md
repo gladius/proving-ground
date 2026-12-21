@@ -4,6 +4,43 @@ Makes a team's agent (LangGraph, or Google's ADK) cheaper, and proves it still w
 it at a project: it works out how to run the agent, finds where it wastes tokens and money,
 changes it on a new branch, and keeps only what is cheaper and proven not to break it.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph EX["Expert: a folder of prose, chosen with --expert"]
+        G["GUIDE.md: what it is asked"]
+        C["CHECKS.md: what it must account for"]
+        K["skills/: what it knows"]
+    end
+    subgraph FO["fleetopt: the same for every expert"]
+        S["Session: one Claude Agent SDK session"]
+        T["Tools: start, measure, change, undo"]
+        P["Probe: records every model call"]
+        GT["Gate: keeps only what is proven"]
+    end
+    subgraph PR["The team's project"]
+        A["Agent: LangGraph or ADK"]
+        B["A new branch: one commit per change"]
+        E["Evals, a golden dataset or examples"]
+    end
+    EX -- "prose only" --> S
+    S --> T
+    T -- "runs" --> A
+    A -- "every step" --> P
+    P -- "SQLite, read with SQL" --> S
+    T -- "edits" --> B
+    B --> GT
+    E --> GT
+    GT -- "kept or refused, and why" --> R["Report"]
+```
+
+Two kinds of thing. The expert is what changes from run to run: a folder of markdown with no
+code in it. The session, the tools, the probe and the gate are the same whichever expert is
+loaded. An expert can name a tool or a rule fleetopt has; it cannot bring its own, so it
+cannot loosen its own proof. The session that makes a change never grades it: code and a
+separate model call do.
+
 ## What the project needs
 
 Your normal development setup, ready: the project under git with nothing uncommitted, the
