@@ -246,3 +246,7 @@ answers: treat them like the project's own logs. `.fleetopt/survey/` holds the s
 ## Tests
 
 `pytest -q`: no model is called (a test that tries fails), no spend.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
