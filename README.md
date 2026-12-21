@@ -7,32 +7,18 @@ changes it on a new branch, and keeps only what is cheaper and proven not to bre
 ## Architecture
 
 ```mermaid
-flowchart LR
-    subgraph EX["Expert: a folder of prose, chosen with --expert"]
-        G["GUIDE.md: what it is asked"]
-        C["CHECKS.md: what it must account for"]
-        K["skills/: what it knows"]
-    end
+flowchart TB
+    EX["Expert, chosen with --expert<br/>a folder of prose: GUIDE.md, CHECKS.md, skills/"]
     subgraph FO["fleetopt: the same for every expert"]
-        S["Session: one Claude Agent SDK session"]
-        T["Tools: start, measure, change, undo"]
-        P["Probe: records every model call"]
-        GT["Gate: keeps only what is proven"]
+        direction LR
+        S["Session<br/>one Claude Agent SDK session"] ~~~ T["Tools<br/>start, measure, change, undo"] ~~~ P["Probe<br/>records every model call"] ~~~ GT["Gate<br/>keeps only what is proven"]
     end
-    subgraph PR["The team's project"]
-        A["Agent: LangGraph or ADK"]
-        B["A new branch: one commit per change"]
-        E["Evals, a golden dataset or examples"]
-    end
-    EX -- "prose only" --> S
-    S --> T
-    T -- "runs" --> A
-    A -- "every step" --> P
-    P -- "SQLite, read with SQL" --> S
-    T -- "edits" --> B
-    B --> GT
-    E --> GT
-    GT -- "kept or refused, and why" --> R["Report"]
+    PR["The team's project<br/>its agent (LangGraph or ADK), its evals, a new branch"]
+    R["Report<br/>kept, refused, and why"]
+    EX -- "prose only, no code" --> FO
+    FO -- "runs the agent, edits on its own branch" --> PR
+    PR -- "every step recorded, evals run before and after" --> FO
+    FO --> R
 ```
 
 Two kinds of thing. The expert is what changes from run to run: a folder of markdown with no
