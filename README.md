@@ -1,8 +1,10 @@
-# fleetopt
+# proving-ground
 
 Makes a team's agent (LangGraph, or Google's ADK) cheaper, and proves it still works by the team's own measure. Point
 it at a project: it works out how to run the agent, finds where it wastes tokens and money,
 changes it on a new branch, and keeps only what is cheaper and proven not to break it.
+
+The command and the Python package are still named `fleetopt`, the project's earlier name.
 
 ## Architecture
 
