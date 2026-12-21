@@ -7,6 +7,7 @@ changes it on a new branch, and keeps only what is cheaper and proven not to bre
 ## Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420}}}%%
 flowchart TB
     EX["Expert, chosen with --expert<br/>a folder of prose: GUIDE.md, CHECKS.md, skills/"]
     subgraph FO["fleetopt: the same for every expert"]
